@@ -1,11 +1,10 @@
-
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/Home";
 import { Rodape } from "./components/Rodape"
 import DetalheFilme from "./pages/DetalheFilme"
 import Login from "./pages/Login";
+import Sessões from "./pages/Sessoes";
 
 function App() {
 
@@ -18,6 +17,8 @@ function App() {
         <Route path="/filmes/:id" element={<DetalheFilme />} />
         <Route path="*" element={<Home />} />
         <Route path="/Login" element={<Login />} />
+        <Route path="/sessoes" element={<Sessões />} />
+        
       </Routes>
 
       <Rodape />
