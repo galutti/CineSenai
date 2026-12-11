@@ -7,6 +7,9 @@ import DetalheFilme from "./pages/DetalheFilme"
 import Login from "./pages/Login";
 import Sessoes from "./pages/Sessoes"
 import { AuthProvider } from "./context/AuthContext"
+import { ProtectedRoute } from './components/ProtectedRoute'; 
+import ReservaAssentos from './pages/ReservaAssentos';
+import MinhasReservas from './pages/MinhasReservas';
 
 function App() {
 
@@ -21,6 +24,17 @@ function App() {
           <Route path="*" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/sessoes" element={<Sessoes />} />
+   
+<Route path="/admin" element={
+  <ProtectedRoute somenteAdmin><h1 className="container">Em breve</h1></ProtectedRoute>
+} />
+<Route path="/reservas/nova/:sessaoId" element={
+  <ProtectedRoute><ReservaAssentos /></ProtectedRoute>
+} />
+
+<Route path="/minhas-reservas" element={
+  <ProtectedRoute><MinhasReservas /></ProtectedRoute>
+} />
         </Routes>
 
 

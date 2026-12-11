@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { api } from "../services/api"
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { formatarData, formatarHora, formatarPreco } from "../Utils/formatar";
+import { formatarData, formatarHora, formatarPreco } from "../utils/formatar";
 import "./Sessoes.css" 
 
 // Componentes
