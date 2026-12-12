@@ -10,6 +10,8 @@ import { AuthProvider } from "./context/AuthContext"
 import { ProtectedRoute } from './components/ProtectedRoute'; 
 import { ReservaAssentos } from './pages/ReservaAssentos';
 import { MinhasReservas } from './pages/MinhasReservas';
+import Cadastro from './pages/Cadastro';
+import { ToastProvider } from './context/ToastContext';
 
 function App() {
 
@@ -35,7 +37,15 @@ function App() {
 <Route path="/minhas-reservas" element={
   <ProtectedRoute><MinhasReservas /></ProtectedRoute>
 } />
+<Route path="/cadastro" element={<Cadastro />} />
         </Routes>
+        <BrowserRouter>
+  <ToastProvider>
+    <AuthProvider>
+      {/* a div com Navbar, Routes e rodapé */}
+    </AuthProvider>
+  </ToastProvider>
+</BrowserRouter>
 
 
         <Rodape />
